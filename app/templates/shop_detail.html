@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ shop.name }}{% endblock %}
+
+{% block content %}
+    <a href="/shops/">← Все заведения</a>
+
+    <h1>{{ shop.name }}</h1>
+
+    <p>{{ shop.address }}</p>
+    <p>Цена: {{ shop.price }} ₽</p>
+    <p>{{ shop.description or "" }}</p>
+
+    {% if is_admin %}
+
+        <a href="/shops/{{ shop.id }}/edit">
+            Редактировать
+        </a>
+
+        <form
+            method="post"
+            action="/shops/{{ shop.id }}/delete"
+            onsubmit="return confirm('Удалить заведение?')"
+        >
+            <button type="submit">Удалить</button>
+        </form>
+
+    {% endif %}
+    <section class="reviews">
+
+        <h2>Отзывы ({{ reviews | length }})</h2>
+
+        <p>
+            Средний рейтинг:
+            {{ avg_rating if avg_rating is not none else "Нет оценок" }}
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if user_id %}
+
+            <form action="/shops/{{ shop.id }}/reviews/"
+                method="post">
+
+                <label>Оценка</label>
+
+                <select name="rating">
+                    {% for score in range(5, 0, -1) %}
+                        <option value="{{ score }}"
+                            {% if own_review and own_review.rating == score %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ score }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <textarea
+                    name="comment"
+                    minlength="3"
+                    maxlength="2000"
+                    placeholder="Ваш отзыв"
+                    required
+                >{{ own_review.comment if own_review else "" }}</textarea>
+
+                <button type="submit">
+                    {{ "Обновить отзыв" if own_review else "Оставить отзыв" }}
+                </button>
+            </form>
+
+        {% else %}
+            <a href="/auth/login">
+                Войдите, чтобы оставить отзыв
+            </a>
+        {% endif %}
+
+        {% for review, username in reviews %}
+
+            <article class="review">
+                <h3>{{ username }}</h3>
+
+                <p>{{ "★" * review.rating }}</p>
+
+                <p>{{ review.comment }}</p>
+
+                <small>
+                    {{ review.created_at.strftime("%d.%m.%Y") }}
+                </small>
+
+                {% if is_admin or review.user_id == user_id %}
+                    <form method="post"
+                        action="/shops/{{ shop.id }}/reviews/{{ review.id }}/delete">
+
+                        <button type="submit">
+                            Удалить отзыв
+                        </button>
+
+                    </form>
+                {% endif %}
+            </article>
+
+        {% else %}
+            <p>Пока нет отзывов.</p>
+        {% endfor %}
+
+    </section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Импорт заведений{% endblock %}
+
+{% block content %}
+
+    <h1>Импорт заведений</h1>
+
+    <p>Загрузите CSV-файл в кодировке UTF-8.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if added is defined %}
+        <div class="success">
+            <p>Импорт завершён.</p>
+            <p>Добавлено: {{ added }}</p>
+            <p>Пропущено: {{ skipped }}</p>
+        </div>
+    {% endif %}
+
+    <form method="post"
+          action="/import/shops"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="file"
+               accept=".csv"
+               required>
+
+        <button type="submit">Импортировать</button>
+
+    </form>
+
+    <h2>Формат файла</h2>
+
+    <div class="table-wrap">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Столбец</th>
+                    <th>Описание</th>
+                    <th>Пример</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>name</td>
+                    <td>Название</td>
+                    <td>ДЕМО 1</td>
+                </tr>
+                <tr>
+                    <td>address</td>
+                    <td>Адрес</td>
+                    <td>Тестовый адрес 1</td>
+                </tr>
+                <tr>
+                    <td>price</td>
+                    <td>Цена</td>
+                    <td>250.00</td>
+                </tr>
+                <tr>
+                    <td>description</td>
+                    <td>Описание</td>
+                    <td>Тест импорта</td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+    <a href="/shops/">Вернуться к каталогу</a>
+
+{% endblock %}

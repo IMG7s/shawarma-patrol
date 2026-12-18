@@ -1,0 +1,400 @@
+:root {
+    --background: #f5f2eb;
+    --text: #252724;
+    --accent: #aa452c;
+    --surface: #ffffff;
+    --border: #dfdbd1;
+    --muted: #716e66;
+
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 20px max(24px, 6vw);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -0.8px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav > a:not(.button) {
+    color: var(--text);
+}
+
+nav form {
+    margin: 0;
+}
+
+
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 0 0 24px;
+}
+
+h2 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    margin: 0;
+}
+
+p {
+    color: var(--muted);
+}
+
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent);
+    color: white;
+
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    padding: 11px 18px;
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: filter 0.15s, transform 0.15s;
+}
+
+button:hover,
+.button:hover {
+    filter: brightness(0.9);
+    text-decoration: none;
+}
+
+button:active,
+.button:active {
+    transform: translateY(1px);
+}
+
+.secondary,
+#reset-filters {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+
+main form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+    margin: 20px 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+#filters {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 2fr)
+        minmax(100px, 1fr)
+        minmax(130px, 1fr)
+        minmax(150px, 1fr)
+        auto
+        auto;
+
+    max-width: none;
+    gap: 10px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+#search-status {
+    font-size: 14px;
+}
+
+
+.shops-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+
+    transition: border-color 0.15s;
+}
+
+.shop-card:hover {
+    border-color: var(--accent);
+}
+
+.shop-card h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.shop-card p:nth-of-type(2) {
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.shop-card > a {
+    display: block;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+}
+
+
+.reviews {
+    max-width: 800px;
+    margin-top: 48px;
+}
+
+.review {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.review h3 {
+    font-size: 16px;
+}
+
+.review h3 + p {
+    color: var(--accent);
+    letter-spacing: 3px;
+}
+
+.review small {
+    color: var(--muted);
+}
+
+.review form {
+    margin-bottom: 0;
+}
+
+.review button {
+    align-self: flex-start;
+    background: transparent;
+    color: var(--accent);
+}
+
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+th,
+td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #eae6df;
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Notifications */
+
+.error,
+.success {
+    padding: 14px 18px;
+    border-radius: 9px;
+    font-weight: 500;
+}
+
+.error {
+    background: #fce8e6;
+    color: #a52c25;
+}
+
+.success {
+    background: #e3f1e6;
+    color: #28603a;
+}
+
+.success p {
+    color: inherit;
+    margin: 4px 0;
+}
+
+
+.hero {
+    max-width: 850px;
+    padding: 80px 0;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 85px);
+    letter-spacing: -0.06em;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+
+@media (max-width: 1000px) {
+    #filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    main {
+        padding: 28px 16px;
+    }
+
+    #filters,
+    .shops-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+}

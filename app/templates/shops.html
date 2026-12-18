@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Заведения{% endblock %}
+
+{% block content %}
+    <h1>Заведения Казани</h1>
+
+    {% if is_admin %}
+        <a href="/shops/create">
+            Добавить заведение
+        </a>
+        <a href="/import/shops">Импорт CSV</a>
+    {% endif %}
+
+    <form id="filters">
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Название или адрес"
+            maxlength="100"
+        >
+
+        <input
+            type="number"
+            name="max_price"
+            min="0.01"
+            step="0.01"
+            max="99999999.99"
+            placeholder="Цена до"
+        >
+
+        <select name="min_rating">
+            <option value="">Любой рейтинг</option>
+            <option value="3">От 3.0</option>
+            <option value="4">От 4.0</option>
+            <option value="4.5">От 4.5</option>
+        </select>
+
+        <select name="sort">
+            <option value="rating">По рейтингу</option>
+            <option value="price_asc">Сначала дешёвые</option>
+            <option value="price_desc">Сначала дорогие</option>
+            <option value="name">По названию</option>
+            <option value="popular">По количеству отзывов</option>
+        </select>
+
+        <button type="submit">Найти</button>
+
+        <button type="button" id="reset-filters">Сбросить</button>
+
+    </form>
+
+    <p id="search-status" aria-live="polite"></p>
+
+    <div class="shops-grid" id="shops-grid">
+
+        {% for shop, avg_rating, review_count in shops %}
+            <article class="shop-card">
+                <h2>{{ shop.name }}</h2>
+
+                <p>{{ shop.address }}</p>
+
+                <p>{{ shop.price }} ₽</p>
+
+                <p>
+                    ★ {{ "%.1f" | format(avg_rating)
+                        if avg_rating is not none else "Нет оценок" }}
+
+                    ({{ review_count }})
+                </p>
+
+                <a href="/shops/{{ shop.id }}">
+                    Подробнее
+                </a>
+            </article>
+        {% else %}
+            <p>Заведения не найдены.</p>
+        {% endfor %}
+
+    </div>
+{% endblock %}
